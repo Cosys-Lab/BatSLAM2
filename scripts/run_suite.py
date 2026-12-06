@@ -5,7 +5,9 @@ An experiment file is a JSON list of runs:
       "config": {"graph": {"link_management": false}},     # partial overrides of the defaults
       "odom_bias_factor": 0.0, "odom_noise_factor": 1.0, "odom_seed": 1}, ...]
 ("config" may also be a path to a JSON file. The odometry keys are optional: without them
-the dataset's own odometry is used. Dataset names are looked up in data/ or $BATSLAM_DATA.)
+the dataset's own odometry is used. Dataset names are looked up in data/ or $BATSLAM_DATA.
+An optional "method": "ratslam" | "seqslam", with "method_config", runs one of the baselines of
+batslam/baselines instead of BatSLAM 2.0.)
 
     python scripts/run_suite.py experiments/main.json --out results/main --workers 4
     python scripts/run_suite.py experiments/main.json --out results/main --only hall_b0
@@ -67,7 +69,17 @@ def run_one(spec: dict, out_root: str) -> dict:
                               spec.get("odom_seed", 1))
     D, rb = descriptors_cached(ds, cfg, path)
     t = time.time()
-    res = run(ds, D, cfg, rb, progress=False)
+    method = spec.get("method", "batslam2")      # baselines: "ratslam", "seqslam" (batslam/baselines)
+    if method == "batslam2":
+        res = run(ds, D, cfg, rb, progress=False)
+    elif method == "ratslam":
+        from batslam.baselines import ratslam
+        res = ratslam.run(ds, D, cfg, rb, ratslam.RatSLAMConfig(**spec.get("method_config", {})))
+    elif method == "seqslam":
+        from batslam.baselines import seqslam
+        res = seqslam.run(ds, D, cfg, rb, seqslam.SeqSLAMConfig(**spec.get("method_config", {})))
+    else:
+        raise ValueError(f"unknown method {method!r}")
     s = summarize(res, ds, cfg)
     s["_runtime"] = time.time() - t
     s["_spec"] = spec
@@ -93,7 +105,8 @@ def run_one(spec: dict, out_root: str) -> dict:
     o, e = s["ate_odometry"]["rmse_m"], s["ate_slam"]["rmse_m"]
     plot_run(res, ds, out / "map.png", title=f"{name}: ATE odometry {o:.2f} m -> SLAM {e:.2f} m, "
              f"link precision {s['link_precision']:.2f}")
-    plot_errors(res, ds, out / "errors.png")
+    if res.log:                       # the baselines keep no per-pulse log
+        plot_errors(res, ds, out / "errors.png")
     print(f"[done] {name}: ATE {e:.2f} m (odo {o:.2f}), precision {s['link_precision']:.3f}, "
           f"{s['_runtime']:.0f}s", flush=True)
     return s

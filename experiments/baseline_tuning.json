@@ -1,0 +1,346 @@
+[
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_new_t0.7_c0.25",
+  "config": {},
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.7,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_new_t0.7_c0.5",
+  "config": {},
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.7,
+   "pc_cell_size_m": 0.5
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_new_t0.75_c0.25",
+  "config": {},
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.75,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_new_t0.75_c0.5",
+  "config": {},
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.75,
+   "pc_cell_size_m": 0.5
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_new_t0.8_c0.25",
+  "config": {},
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.8,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_new_t0.8_c0.5",
+  "config": {},
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.8,
+   "pc_cell_size_m": 0.5
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_new_t0.85_c0.25",
+  "config": {},
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.85,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_new_t0.85_c0.5",
+  "config": {},
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.85,
+   "pc_cell_size_m": 0.5
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_orig_t0.85",
+  "config": {
+   "frontend": {
+    "n_channels": 8,
+    "band_pool": 1,
+    "range_bin": 0.03,
+    "range_blur_bins": 2.0,
+    "descriptor": "energy",
+    "compression": "log",
+    "log_floor_db": -30.0,
+    "range_gain_exponent": 0.0
+   }
+  },
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "cosine",
+   "vt_threshold": 0.85,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_orig_t0.9",
+  "config": {
+   "frontend": {
+    "n_channels": 8,
+    "band_pool": 1,
+    "range_bin": 0.03,
+    "range_blur_bins": 2.0,
+    "descriptor": "energy",
+    "compression": "log",
+    "log_floor_db": -30.0,
+    "range_gain_exponent": 0.0
+   }
+  },
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "cosine",
+   "vt_threshold": 0.9,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_orig_t0.93",
+  "config": {
+   "frontend": {
+    "n_channels": 8,
+    "band_pool": 1,
+    "range_bin": 0.03,
+    "range_blur_bins": 2.0,
+    "descriptor": "energy",
+    "compression": "log",
+    "log_floor_db": -30.0,
+    "range_gain_exponent": 0.0
+   }
+  },
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "cosine",
+   "vt_threshold": 0.93,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_orig_t0.95",
+  "config": {
+   "frontend": {
+    "n_channels": 8,
+    "band_pool": 1,
+    "range_bin": 0.03,
+    "range_blur_bins": 2.0,
+    "descriptor": "energy",
+    "compression": "log",
+    "log_floor_db": -30.0,
+    "range_gain_exponent": 0.0
+   }
+  },
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "cosine",
+   "vt_threshold": 0.95,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_orig_t0.97",
+  "config": {
+   "frontend": {
+    "n_channels": 8,
+    "band_pool": 1,
+    "range_bin": 0.03,
+    "range_blur_bins": 2.0,
+    "descriptor": "energy",
+    "compression": "log",
+    "log_floor_db": -30.0,
+    "range_gain_exponent": 0.0
+   }
+  },
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "cosine",
+   "vt_threshold": 0.97,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "ratslam_orig_t0.98",
+  "config": {
+   "frontend": {
+    "n_channels": 8,
+    "band_pool": 1,
+    "range_bin": 0.03,
+    "range_blur_bins": 2.0,
+    "descriptor": "energy",
+    "compression": "log",
+    "log_floor_db": -30.0,
+    "range_gain_exponent": 0.0
+   }
+  },
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "cosine",
+   "vt_threshold": 0.98,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "seqslam_r0.6_ds10",
+  "config": {},
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.6,
+   "ds": 10
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "seqslam_r0.6_ds20",
+  "config": {},
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.6,
+   "ds": 20
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "seqslam_r0.7_ds10",
+  "config": {},
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.7,
+   "ds": 10
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "seqslam_r0.7_ds20",
+  "config": {},
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.7,
+   "ds": 20
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "seqslam_r0.8_ds10",
+  "config": {},
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.8,
+   "ds": 10
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "seqslam_r0.8_ds20",
+  "config": {},
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.8,
+   "ds": 20
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "seqslam_r0.9_ds10",
+  "config": {},
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.9,
+   "ds": 10
+  }
+ },
+ {
+  "dataset": "indoor_r3.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "seqslam_r0.9_ds20",
+  "config": {},
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.9,
+   "ds": 20
+  }
+ }
+]

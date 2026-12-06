@@ -1,0 +1,198 @@
+[
+ {
+  "name": "ratslam_orig__r3_b0_s1",
+  "dataset": "indoor_r3.mat",
+  "config": {
+   "frontend": {
+    "n_channels": 8,
+    "band_pool": 1,
+    "range_bin": 0.03,
+    "range_blur_bins": 2.0,
+    "descriptor": "energy",
+    "compression": "log",
+    "log_floor_db": -30.0,
+    "range_gain_exponent": 0.0
+   }
+  },
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "cosine",
+   "vt_threshold": 0.98,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "name": "ratslam_orig__r5_b0",
+  "dataset": "indoor_r5.mat",
+  "config": {
+   "frontend": {
+    "n_channels": 8,
+    "band_pool": 1,
+    "range_bin": 0.03,
+    "range_blur_bins": 2.0,
+    "descriptor": "energy",
+    "compression": "log",
+    "log_floor_db": -30.0,
+    "range_gain_exponent": 0.0
+   }
+  },
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "cosine",
+   "vt_threshold": 0.98,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "name": "ratslam_orig__r7_b025",
+  "dataset": "indoor_r7.mat",
+  "config": {
+   "frontend": {
+    "n_channels": 8,
+    "band_pool": 1,
+    "range_bin": 0.03,
+    "range_blur_bins": 2.0,
+    "descriptor": "energy",
+    "compression": "log",
+    "log_floor_db": -30.0,
+    "range_gain_exponent": 0.0
+   }
+  },
+  "odom_bias_factor": 0.25,
+  "odom_seed": 1,
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "cosine",
+   "vt_threshold": 0.98,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "name": "ratslam_orig__city_b0",
+  "dataset": "city.mat",
+  "config": {
+   "frontend": {
+    "n_channels": 8,
+    "band_pool": 1,
+    "range_bin": 0.03,
+    "range_blur_bins": 2.0,
+    "descriptor": "energy",
+    "compression": "log",
+    "log_floor_db": -30.0,
+    "range_gain_exponent": 0.0
+   }
+  },
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "cosine",
+   "vt_threshold": 0.98,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "name": "ratslam_new__r3_b0_s1",
+  "dataset": "indoor_r3.mat",
+  "config": {},
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.8,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "name": "ratslam_new__r5_b0",
+  "dataset": "indoor_r5.mat",
+  "config": {},
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.8,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "name": "ratslam_new__r7_b025",
+  "dataset": "indoor_r7.mat",
+  "config": {},
+  "odom_bias_factor": 0.25,
+  "odom_seed": 1,
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.8,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "name": "ratslam_new__city_b0",
+  "dataset": "city.mat",
+  "config": {},
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "method": "ratslam",
+  "method_config": {
+   "matcher": "pearson",
+   "vt_threshold": 0.8,
+   "pc_cell_size_m": 0.25
+  }
+ },
+ {
+  "name": "seqslam__r3_b0_s1",
+  "dataset": "indoor_r3.mat",
+  "config": {},
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.6,
+   "ds": 20
+  }
+ },
+ {
+  "name": "seqslam__r5_b0",
+  "dataset": "indoor_r5.mat",
+  "config": {},
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.6,
+   "ds": 20
+  }
+ },
+ {
+  "name": "seqslam__r7_b025",
+  "dataset": "indoor_r7.mat",
+  "config": {},
+  "odom_bias_factor": 0.25,
+  "odom_seed": 1,
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.6,
+   "ds": 20
+  }
+ },
+ {
+  "name": "seqslam__city_b0",
+  "dataset": "city.mat",
+  "config": {},
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "method": "seqslam",
+  "method_config": {
+   "ratio": 0.6,
+   "ds": 20
+  }
+ }
+]

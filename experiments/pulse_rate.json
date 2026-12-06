@@ -1,0 +1,31 @@
+[
+ {
+  "dataset": "indoor_r3_20hz.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "r3_20hz_same",
+  "config": {}
+ },
+ {
+  "dataset": "indoor_r3_20hz.mat",
+  "odom_bias_factor": 0.0,
+  "odom_seed": 1,
+  "name": "r3_20hz_scaled",
+  "config": {
+   "recognition": {
+    "min_pairs": 16,
+    "commit_evidence": 20.0,
+    "ambiguity_margin": 8.0,
+    "max_gap": 8,
+    "miss_penalty": 0.25,
+    "defer_min_pairs": 32,
+    "defer_min_evidence": 80.0
+   },
+   "graph": {
+    "min_group_links": 32,
+    "short_group_grace": 20,
+    "gnc_every": 800
+   }
+  }
+ }
+]

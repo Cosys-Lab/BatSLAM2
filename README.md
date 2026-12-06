@@ -18,8 +18,9 @@ and the experiment definitions of the paper.
 (colored from start to end). Bottom: the trajectory estimated by BatSLAM 2.0 from the echoes and
 odometry alone.*
 
-**Paper:** [2026 - Steckel - BatSLAM2.pdf](paper/2026%20-%20Steckel%20-%20BatSLAM2.pdf) (submitted to IEEE
-Transactions on Robotics).
+**Paper:** [2026 - Steckel - BatSLAM2.pdf](paper/2026%20-%20Steckel%20-%20BatSLAM2.pdf) (preprint). A revised
+version is under review at IEEE Access. Its results were produced with release v1.1 (git tag `v1.1-access`), which
+adds the baselines, the long drive and the pulse-rate experiment below.
 
 **Video:** [a 3.5-minute overview](docs/BatSLAM2_overview.mp4) explains the method and shows a mapping run
 in simulation and on a real recording.
@@ -88,12 +89,15 @@ all correct.
 
 ```bash
 cd sim
-matlab -batch "make_paper_datasets"            # all 8 datasets, into data/ (about 5 GB)
+matlab -batch "make_paper_datasets"            # all 17 datasets, into data/ (about 15 GB)
 cd ..
 python scripts/run_suite.py experiments/main.json          --out results/main          --workers 8
 python scripts/run_suite.py experiments/robustness.json    --out results/robustness    --workers 8
 python scripts/run_suite.py experiments/ablation.json      --out results/ablation      --workers 8
 python scripts/run_suite.py experiments/ablation_hard.json --out results/ablation_hard --workers 8
+python scripts/run_suite.py experiments/baselines.json     --out results/baselines     --workers 8
+python scripts/run_suite.py experiments/pulse_rate.json    --out results/pulse_rate    --workers 2
+python scripts/profile_pipeline.py --dataset data/indoor_5km.mat --pulses 100000 --odom-bias-factor 0     --out results/profile_5km.json --trace results/trace_5km.npz --summary results/summary_5km.json
 ```
 
 | Experiment file | Runs | What it contains |
@@ -102,6 +106,14 @@ python scripts/run_suite.py experiments/ablation_hard.json --out results/ablatio
 | `robustness.json` | 14 | Odometry heading bias from 0 to 2, three times the odometry noise, degraded sensors |
 | `ablation.json` | 64 | 16 variants (each safeguard and front-end choice switched off in turn) × 4 standard cases |
 | `ablation_hard.json` | 24 | The safeguard variants on the 4 hard cases (degraded sensors, a hard seed) |
+| `baselines.json` | 12 | The original BatSLAM (RatSLAM with the original front-end), RatSLAM with our front-end, and SeqSLAM with switchable constraints, on the 4 standard cases |
+| `baseline_tuning.json` | 22 | The tuning of the baselines on the development drive (route 3) |
+| `pulse_rate.json` | 2 | Route 3 at twice the pulse rate (7.5 cm spacing), with the default parameters and with the pulse counts doubled |
+
+The baselines are in `batslam/baselines/` (a run selects one with `"method": "ratslam"` or `"seqslam"`). The
+front-end studies of the paper are run with `scripts/bench_descriptor.py` and `scripts/bench_sensor.py`, the
+capture study with `scripts/capture_analysis.py` (on `data/capture_indoor.mat`), and the computational cost with
+`scripts/profile_pipeline.py`.
 
 A 1 km run takes about 14 minutes on one core; `--workers` runs that many in parallel. `--only <name>`
 runs single entries. Each run writes `summary.json` (all metrics), `links.npz` (trajectories and every

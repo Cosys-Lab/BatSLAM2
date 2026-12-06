@@ -172,6 +172,18 @@ data.waypoints = vertcat(route.waypoints);
 
 outDir = fileparts(o.outFile);
 if ~exist(outDir, 'dir'); mkdir(outDir); end
+% MAT v7 stores no variable above 2 GB: long drives store their echoes in parts of at most
+% 1 GB, echo_left_1, echo_left_2, ... (batslam.dataset.load_dataset joins them again)
+partRows = floor(1e9 / (2 * size(echoL, 2)));
+if size(echoL, 1) > partRows
+    data = rmfield(data, {'echo_left', 'echo_right'});
+    data.echo_parts = ceil(size(echoL, 1) / partRows);
+    for k = 1:data.echo_parts
+        rows = (k - 1) * partRows + 1 : min(k * partRows, size(echoL, 1));
+        data.(sprintf('echo_left_%d', k)) = echoL(rows, :);
+        data.(sprintf('echo_right_%d', k)) = echoR(rows, :);
+    end
+end
 save(o.outFile, '-struct', 'data', '-v7');
 info = dir(o.outFile);
 fprintf('  wrote %s (%.1f MB)\n', o.outFile, info.bytes / 1e6);

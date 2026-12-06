@@ -66,6 +66,13 @@ def resynthesize_odometry(ds: Dataset, bias_factor: float = 1.0, noise_factor: f
     return ds
 
 
+def _echoes(m: dict, name: str) -> np.ndarray:
+    """Echo matrix of one ear; long drives store it in parts (echo_left_1, echo_left_2, ...)."""
+    if name in m:
+        return np.atleast_2d(m[name])
+    return np.concatenate([np.atleast_2d(m[f"{name}_{k}"]) for k in range(1, int(m["echo_parts"]) + 1)])
+
+
 def load_dataset(path: str | Path) -> Dataset:
     m = scipy.io.loadmat(str(path), squeeze_me=True, struct_as_record=False)
     meta = m["meta"]
@@ -80,8 +87,8 @@ def load_dataset(path: str | Path) -> Dataset:
         t=np.atleast_1d(m["t"]).astype(float),
         lap=np.atleast_1d(m["lap"]).astype(int),
         lap_names=lap_names,
-        echo_left_i16=np.atleast_2d(m["echo_left"]),
-        echo_right_i16=np.atleast_2d(m["echo_right"]),
+        echo_left_i16=_echoes(m, "echo_left"),
+        echo_right_i16=_echoes(m, "echo_right"),
         echo_scale=np.atleast_1d(m["echo_scale"]).astype(float),
         fs=float(meta.fs),
         speed_of_sound=float(meta.speed_of_sound),
