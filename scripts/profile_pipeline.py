@@ -70,6 +70,11 @@ def main():
         t1 = time.perf_counter()
         slam.process(d, None if i == 0 else ds.odom_delta[i - 1])
         T["total"][-1] = time.perf_counter() - t0
+        if a.trace and (i + 1) % 1000 == 0:          # partial trace, so that a long run can be followed
+            np.savez(a.trace, **{k: np.array(v) * 1e3 for k, v in T.items()},
+                     templates=np.cumsum([e.new_template for e in slam.log]))
+            print(f"{i + 1}/{n} pulses, {len(slam.templates)} templates, "
+                  f"last 1000: {np.mean(T['total'][-1000:]) * 1e3:.0f} ms per pulse", flush=True)
     res = {"pulses": n, "templates": len(slam.templates)}
     for k, v in T.items():
         v = np.array(v) * 1e3
